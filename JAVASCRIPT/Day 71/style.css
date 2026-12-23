@@ -1,0 +1,97 @@
+body{
+    height: 100vh;
+    margin: auto;
+    padding: 0;
+    width: 80vw;
+}
+
+.container{
+    height: inherit;
+}
+
+.boxes{
+    margin: 45px;
+}
+
+.box{
+    height: 160px;
+    border: none;
+    border-radius: 13px;
+    background-color: black;
+    padding: 13px;
+    margin: 15px;
+}
+
+.thumbnail{
+    width: 250px;    
+    padding: 3px;
+    height: 155px;
+    position: absolute;
+}
+
+.tm{
+    width: 250px;
+    height: 156px;
+    border: none;
+    object-fit: cover;
+    border-radius: 18px;
+    position: absolute;
+}
+
+.time{
+    width: 54px;
+    height: 25px;
+    background-color: #323232;
+    color: #ffffff;
+    align-content: center;
+    text-align: center;
+    font-weight: 600;
+    position: absolute;
+    right: 19px;
+    bottom: 14px;
+    border: none;
+    border-radius: 5px;
+    z-index: 10;
+}
+
+.second-sec{
+    margin: 9px;
+    margin-left: 270px;
+}
+
+.title{
+    color: #ffffff;
+    width: 800px;
+    font-weight: 600;
+    font-size: 30px;
+}
+
+.subheadings{
+    color: #cacaca;
+    height: 30px;
+    display: flex;
+    gap: 2px;
+}
+
+.subheadings ul{
+    margin: 0;
+    margin-top: 10px;
+    display: flex;
+}
+
+.subheadings div{
+    width: 150px;
+}
+
+.btn{
+    width: 6.5em;
+    margin: auto;
+}
+
+#add{
+    padding: 10px;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-size: 17px;
+    cursor: pointer;
+}
