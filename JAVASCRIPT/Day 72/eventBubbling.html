@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eventBubbling</title>
+    <style>
+        .child{
+            border: 2px solid black;
+            padding: 15px;
+            margin: 15px;
+            background-color: antiquewhite;
+        }
+
+        .childContainer{
+            border: 2px solid black;
+            padding: 15px;
+            margin: 15px;
+            background-color: rgb(82, 195, 230);
+        }
+        
+        .container{
+            border: 2px solid black;
+            padding: 15px;
+            margin: 15px;
+            background-color: rgb(171, 230, 82);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="childContainer">
+            <div class="child">
+                I am Groot
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector(".child").addEventListener("click", (e)=>{
+            e.stopPropagation()
+            alert("child was clicked")
+        })
+
+        document.querySelector(".childContainer").addEventListener("click", (e)=>{
+            e.stopPropagation()
+            alert("childContainer was clicked")
+        })
+
+        document.querySelector(".container").addEventListener("click", (e)=>{
+            e.stopPropagation()
+            alert("container was clicked")
+        })
+
+        function getRandomColor (){
+            r = 0 + Math.random() * 255
+            g = 0 + Math.random() * 255
+            b = 0 + Math.random() * 255
+            return `rgb(${r}, ${g}, ${b})`
+        }
+
+        // let a = setInterval(()=>{
+        //     document.querySelector(".childContainer").style.backgroundColor = getRandomColor()
+        // }, 1000)
+
+        // console.log(a)
+
+        let a = setTimeout(()=>{
+            document.querySelector(".childContainer").style.backgroundColor = getRandomColor()
+        }, 1000)
+
+        console.log(a)
+    </script>
+</body>
+</html>
