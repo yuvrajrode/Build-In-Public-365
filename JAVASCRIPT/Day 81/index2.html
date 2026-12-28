@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice Promise,async,await</title>
+  </head>
+  <body>
+    <script>
+      //         2. Medium: Traffic Light Loop
+      // Using an array of messages: ["RED - Stop", "YELLOW - Get Ready", "GREEN - Go"]
+
+      // Create a delay(seconds) function that returns a Promise using setTimeout.
+
+      // Write an async function trafficLight() that loops through the array using for...of.
+
+      // Wait 2 seconds before showing each message, create a new <div> for it, and append it to document.body.
+
+      // After "GREEN - Go" appears, wait 2 seconds and append "Cycle Complete".
+
+      function delay(seconds) {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            resolve();
+          }, seconds * 1000);
+        });
+      }
+
+      async function trafficLights() {
+        let signals = ["RED - Stop", "YELLOW - Get Ready", "GREEN - Go"];
+
+        for (const sig of signals) {
+          await delay(2);
+          let div = document.createElement("div");
+          div.innerHTML = sig;
+          document.body.append(div);
+        }
+        await delay(2);
+        let div = document.createElement("div");
+        div.innerHTML = "Cycle Complete";
+        document.body.append(div);
+      }
+
+      trafficLights();
+    </script>
+  </body>
+</html>

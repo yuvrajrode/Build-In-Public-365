@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice Promise,async,await</title>
+  </head>
+  <body>
+    <script>
+      //1. Easy: The Countdown Timer
+      //Create an async function called countdown(n) that prints numbers from n down to 1 in the console, waiting 1 second     between each number. When it finishes, print "Blast off!".
+      
+      async function wait(ms) {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+               resolve()
+            }, ms);
+        })
+      }
+
+      async function countdown() {
+        let a = prompt("Enter the Countdown: ")
+
+        for (let i = a; i > 0; i--) {
+            console.log(i)
+            await wait(1000)
+        }
+        console.log("BLAST OFF!!!")
+      }
+      
+      countdown()
+    </script>
+  </body>
+</html>
